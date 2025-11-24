@@ -1,0 +1,47 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: odos-postgres
+    environment:
+      POSTGRES_DB: odos_users
+      POSTGRES_USER: odos_user
+      POSTGRES_PASSWORD: odos_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - odos-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: odos-redis
+    ports:
+      - "6379:6379"
+    networks:
+      - odos-net
+
+  localstack:
+    image: localstack/localstack:latest
+    container_name: odos-localstack
+    environment:
+      SERVICES: sqs,dynamodb
+      EDGE_PORT: 4566
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    ports:
+      - "4566:4566"
+    volumes:
+      - "./.localstack:/var/lib/localstack"
+    networks:
+      - odos-net
+
+networks:
+  odos-net:
+    driver: bridge
+
+volumes:
+  postgres_data:
