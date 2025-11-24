@@ -37,10 +37,12 @@ public class DynamoDBUserUppercaseAdapter implements UserUppercaseRepository {
     public Mono<User> save(User user) {
         UserDynamoEntity entity = UserDynamoEntity.fromUser(user);
 
-        return Mono.fromFuture(()
-                -> table.putItem(PutItemEnhancedRequest.builder(UserDynamoEntity.class)
-                        .item(entity)
-                        .build())
-        ).then(Mono.just(user));
+        return Mono.fromFuture(
+                table.putItem(
+                        PutItemEnhancedRequest.builder(UserDynamoEntity.class)
+                                .item(entity)
+                                .build()
+                )
+        ).thenReturn(user);
     }
 }

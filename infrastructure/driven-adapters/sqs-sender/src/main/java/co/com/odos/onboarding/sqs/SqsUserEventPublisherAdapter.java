@@ -23,7 +23,6 @@ public class SqsUserEventPublisherAdapter implements UserEventPublisher {
 
     @Override
     public Mono<Void> publishUserCreated(User user) {
-        System.out.println("----------------carlospepe77");
 
         return Mono.fromCallable(() -> {
             UserCreatedEvent event = UserCreatedEvent.builder()
