@@ -1,12 +1,15 @@
 package co.com.odos.onboarding.config;
 
+import co.com.odos.onboarding.model.UserEventPublisher;
 import co.com.odos.onboarding.model.gateways.ExternalUserClient;
 import co.com.odos.onboarding.model.gateways.UserCacheGateway;
 import co.com.odos.onboarding.model.gateways.UserRepository;
+import co.com.odos.onboarding.model.gateways.UserUppercaseRepository;
 import co.com.odos.onboarding.usecase.user.CreateUserUseCase;
 import co.com.odos.onboarding.usecase.user.GetAllUsersUseCase;
 import co.com.odos.onboarding.usecase.user.GetUserByIdUseCase;
 import co.com.odos.onboarding.usecase.user.GetUsersByNameUseCase;
+import co.com.odos.onboarding.usecase.user.SaveUppercaseUserUseCase;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -16,9 +19,10 @@ public class UseCasesConfig {
     @Bean
     public CreateUserUseCase createUserUseCase(
             UserRepository userRepository,
-            ExternalUserClient externalUserClient
+            ExternalUserClient externalUserClient,
+            UserEventPublisher userEventPublisher
     ) {
-        return new CreateUserUseCase(userRepository, externalUserClient);
+        return new CreateUserUseCase(userRepository, externalUserClient, userEventPublisher);
     }
 
     @Bean
@@ -37,5 +41,10 @@ public class UseCasesConfig {
     @Bean
     public GetUsersByNameUseCase getUsersByNameUseCase(UserRepository userRepository) {
         return new GetUsersByNameUseCase(userRepository);
+    }
+
+    @Bean
+    public SaveUppercaseUserUseCase saveUppercaseUserUseCase(UserUppercaseRepository repository) {
+        return new SaveUppercaseUserUseCase(repository);
     }
 }

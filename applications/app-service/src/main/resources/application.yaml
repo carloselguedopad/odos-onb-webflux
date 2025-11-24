@@ -1,13 +1,12 @@
 server:
   port: 8080
-
 spring:
   main:
     web-application-type: "reactive"
   r2dbc:
-    url: r2dbc:postgresql://localhost:5432/odos_users
-    username: odos_user
-    password: odos_password
+    url: "r2dbc:postgresql://localhost:5432/odos_users"
+    username: "odos_user"
+    password: "odos_password"
   data:
     r2dbc:
       repositories:
@@ -25,28 +24,25 @@ spring:
   redis:
     host: "localhost"
     port: 6379
-
 reqres:
-  base-url: https://reqres.in/api
-  api-key: reqres-free-v1
-
+  base-url: "https://reqres.in/api"
+  api-key: "reqres-free-v1"
 logging:
   level:
-    org.springframework.r2dbc.core: DEBUG
-    io.r2dbc.postgresql: DEBUG
-    org.springframework.data.redis: INFO
-    org.springframework.web.reactive.function.client: INFO
-
+    org.springframework.r2dbc.core: "DEBUG"
+    io.r2dbc.postgresql: "DEBUG"
+    org.springframework.data.redis: "INFO"
+    org.springframework.web.reactive.function.client: "INFO"
 adapter:
   restconsumer:
     timeout: 5000
     url: "https://reqres.in/api"
-
+  sqs:
+    user-created-url: http://localhost:4566/000000000000/user-created-queue
 management:
   health:
     circuitbreakers:
       enabled: true
-
 resilience4j:
   circuitbreaker:
     instances:
@@ -68,3 +64,12 @@ resilience4j:
         slidingWindowSize: 10
         minimumNumberOfCalls: 10
         waitDurationInOpenState: "10s"
+aws:
+  dynamodb:
+    endpoint: http://localhost:4566
+    region: us-east-1
+    access-key: dummy
+    secret-key: dummy
+app:
+  queues:
+    user-created-url: http://localhost:4566/000000000000/user-created-queue

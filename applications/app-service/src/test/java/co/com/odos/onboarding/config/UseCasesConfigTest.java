@@ -1,13 +1,16 @@
 package co.com.odos.onboarding.config;
 
 import co.com.odos.onboarding.model.User;
+import co.com.odos.onboarding.model.UserEventPublisher;
 import co.com.odos.onboarding.model.gateways.ExternalUserClient;
 import co.com.odos.onboarding.model.gateways.UserCacheGateway;
 import co.com.odos.onboarding.model.gateways.UserRepository;
+import co.com.odos.onboarding.model.gateways.UserUppercaseRepository;
 import co.com.odos.onboarding.usecase.user.CreateUserUseCase;
 import co.com.odos.onboarding.usecase.user.GetAllUsersUseCase;
 import co.com.odos.onboarding.usecase.user.GetUserByIdUseCase;
 import co.com.odos.onboarding.usecase.user.GetUsersByNameUseCase;
+import co.com.odos.onboarding.usecase.user.SaveUppercaseUserUseCase;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -20,8 +23,8 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @SpringBootTest(
         classes = {
-            UseCasesConfig.class, // la config real de use cases
-            UseCasesConfigTest.TestConfig.class // nuestra config de prueba
+                UseCasesConfig.class,              
+                UseCasesConfigTest.TestConfig.class
         }
 )
 class UseCasesConfigTest {
@@ -38,12 +41,16 @@ class UseCasesConfigTest {
     @Autowired
     private GetUsersByNameUseCase getUsersByNameUseCase;
 
+    @Autowired
+    private SaveUppercaseUserUseCase saveUppercaseUserUseCase;
+
     @Test
     void testUseCaseBeansExist() {
         assertNotNull(createUserUseCase);
         assertNotNull(getUserByIdUseCase);
         assertNotNull(getAllUsersUseCase);
         assertNotNull(getUsersByNameUseCase);
+        assertNotNull(saveUppercaseUserUseCase);
     }
 
     @TestConfiguration
@@ -72,12 +79,11 @@ class UseCasesConfigTest {
                 public Flux<User> findByName(String name) {
                     return Flux.empty();
                 }
-                
+
                 @Override
                 public Mono<User> findByExternalId(Integer externalId) {
                     return Mono.empty();
                 }
-
             };
         }
 
@@ -106,6 +112,16 @@ class UseCasesConfigTest {
                     return Mono.empty();
                 }
             };
+        }
+
+        @Bean
+        public UserEventPublisher userEventPublisher() {
+            return user -> Mono.empty();
+        }
+
+        @Bean
+        public UserUppercaseRepository userUppercaseRepository() {
+            return user -> Mono.just(user);
         }
     }
 }
