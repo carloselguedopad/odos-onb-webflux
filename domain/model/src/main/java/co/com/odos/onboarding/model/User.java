@@ -17,9 +17,4 @@ public class User {
     private String lastName;
     private String avatar;
     private Integer externalId;
-
-    public String getFullName() {
-        return (firstName == null ? "" : firstName) + " "
-                + (lastName == null ? "" : lastName);
-    }
 }

@@ -55,6 +55,7 @@ public class UserRepositoryAdapter implements UserRepository {
         }
         return User.builder()
                 .id(data.getId())
+                .externalId(data.getExternalId())
                 .email(data.getEmail())
                 .firstName(data.getFirstName())
                 .lastName(data.getLastName())
@@ -68,6 +69,7 @@ public class UserRepositoryAdapter implements UserRepository {
         }
         return UserData.builder()
                 .id(user.getId())
+                .externalId(user.getExternalId())
                 .email(user.getEmail())
                 .firstName(user.getFirstName())
                 .lastName(user.getLastName())
