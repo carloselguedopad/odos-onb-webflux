@@ -26,7 +26,7 @@ spring:
     port: 6379
 reqres:
   base-url: "https://reqres.in/api"
-  api-key: "reqres-free-v1"
+  api-key: "${AWS_ACCESS_KEY:}"
 logging:
   level:
     org.springframework.r2dbc.core: "DEBUG"
@@ -38,11 +38,19 @@ adapter:
     timeout: 5000
     url: "https://reqres.in/api"
   sqs:
-    user-created-url: http://localhost:4566/000000000000/user-created-queue
+    user-created-url: "http://localhost:4566/000000000000/user-created-queue"
 management:
   health:
     circuitbreakers:
       enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
 resilience4j:
   circuitbreaker:
     instances:
@@ -66,10 +74,12 @@ resilience4j:
         waitDurationInOpenState: "10s"
 aws:
   dynamodb:
-    endpoint: http://localhost:4566
-    region: us-east-1
-    access-key: dummy
-    secret-key: dummy
+    endpoint: "${AWS_DYNAMODB_ENDPOINT:http://localhost:4566}"
+    region: "${AWS_REGION:us-east-1}"
+    access-key: "${AWS_ACCESS_KEY:}"
+    secret-key: "${AWS_SECRET_KEYT:}"
 app:
   queues:
-    user-created-url: http://localhost:4566/000000000000/user-created-queue
+    user-created-url: "http://localhost:4566/000000000000/user-created-queue"
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"
